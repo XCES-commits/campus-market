@@ -2,9 +2,12 @@ package com.zut.campusmarket.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.zut.campusmarket.common.BusinessException;
+import com.zut.campusmarket.dto.LoginRequest;
+import com.zut.campusmarket.dto.LoginResponse;
 import com.zut.campusmarket.dto.RegisterRequest;
 import com.zut.campusmarket.entity.User;
 import com.zut.campusmarket.mapper.UserMapper;
+import com.zut.campusmarket.util.JwtUtil;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -13,10 +16,12 @@ public class UserService {
 
     private final UserMapper userMapper;
     private final PasswordEncoder passwordEncoder;
+    private final JwtUtil jwtUtil;
 
-    public UserService(UserMapper userMapper, PasswordEncoder passwordEncoder) {
+    public UserService(UserMapper userMapper, PasswordEncoder passwordEncoder, JwtUtil jwtUtil) {
         this.userMapper = userMapper;
         this.passwordEncoder = passwordEncoder;
+        this.jwtUtil = jwtUtil;
     }
 
     public User register(RegisterRequest req) {
@@ -40,5 +45,19 @@ public class UserService {
         userMapper.insert(user);
 
         return user;
+    }
+
+    public LoginResponse login(LoginRequest req) {
+        User user = userMapper.selectOne(
+                new LambdaQueryWrapper<User>().eq(User::getUsername, req.getUsername())
+        );
+
+        // 用户不存在和密码错误返回同一句话，避免被人枚举用户名
+        if (user == null || !passwordEncoder.matches(req.getPassword(), user.getPasswordHash())) {
+            throw new BusinessException(401, "用户名或密码错误");
+        }
+
+        String token = jwtUtil.generateToken(user.getId(), user.getUsername());
+        return new LoginResponse(token, user);
     }
 }

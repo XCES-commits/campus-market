@@ -1,6 +1,8 @@
 package com.zut.campusmarket.controller;
 
 import com.zut.campusmarket.common.Result;
+import com.zut.campusmarket.dto.LoginRequest;
+import com.zut.campusmarket.dto.LoginResponse;
 import com.zut.campusmarket.dto.RegisterRequest;
 import com.zut.campusmarket.entity.User;
 import com.zut.campusmarket.service.UserService;
@@ -23,5 +25,10 @@ public class AuthController {
     @PostMapping("/register")
     public Result<User> register(@Valid @RequestBody RegisterRequest req) {
         return Result.ok(userService.register(req));
+    }
+
+    @PostMapping("/login")
+    public Result<LoginResponse> login(@Valid @RequestBody LoginRequest req) {
+        return Result.ok(userService.login(req));
     }
 }
