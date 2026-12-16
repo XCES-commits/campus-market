@@ -1,5 +1,6 @@
 package com.zut.campusmarket.controller;
 
+import com.zut.campusmarket.common.BusinessException;
 import com.zut.campusmarket.common.Result;
 import com.zut.campusmarket.entity.User;
 import com.zut.campusmarket.interceptor.AuthInterceptor;
@@ -21,13 +22,17 @@ public class UserController {
     }
 
     @GetMapping("/count")
-    public Long count() {
-        return userMapper.selectCount(null);
+    public Result<Long> count() {
+        return Result.ok(userMapper.selectCount(null));
     }
 
     @GetMapping("/{id}")
-    public User getById(@PathVariable Long id) {
-        return userMapper.selectById(id);
+    public Result<User> getById(@PathVariable Long id) {
+        User user = userMapper.selectById(id);
+        if (user == null) {
+            throw new BusinessException(404, "用户不存在");
+        }
+        return Result.ok(user);
     }
 
     /**
