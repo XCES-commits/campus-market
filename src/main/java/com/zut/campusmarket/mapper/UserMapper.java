@@ -1,4 +1,4 @@
-package com.zut.campusmarket.Mapper;
+package com.zut.campusmarket.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.zut.campusmarket.entity.User;

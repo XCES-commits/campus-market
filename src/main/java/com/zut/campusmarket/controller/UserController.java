@@ -1,7 +1,7 @@
 package com.zut.campusmarket.controller;
 
 
-import com.zut.campusmarket.Mapper.UserMapper;
+import com.zut.campusmarket.mapper.UserMapper;
 import com.zut.campusmarket.entity.User;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;

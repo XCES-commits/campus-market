@@ -24,6 +24,14 @@
     </properties>
 
     <dependencies>
+       <!-- 使用BCrypt进行密码加密，每次加密的结果不一样,更加安全,需要引入Spring Security相关依赖，并通过BCryptPasswordEncoder进行加密和验证。-->
+        <!-- 只用 BCrypt 加密，不引入整个 Spring Security（不会加登录页/拦截器） -->
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-crypto</artifactId>
+        </dependency>
+
+
         <!-- Web -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
