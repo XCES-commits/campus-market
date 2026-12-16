@@ -12,10 +12,11 @@ mvnw
 mvnw.cmd
 *.log
 
-# ---- 密钥（绝对不能提交）----
+# ---- 密钥 / 本地配置（绝对不能提交）----
 .env
 *.key
 *.pem
+src/main/resources/application.yml
 
 # ---- 编辑器 / 系统 ----
 .vscode/

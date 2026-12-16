@@ -1,3 +1,6 @@
+# 复制本文件为 application.yml，再填入你自己的数据库密码。
+# application.yml 已被 .gitignore 忽略，不会被提交。
+
 server:
   port: 8080
 
@@ -7,7 +10,7 @@ spring:
   datasource:
     url: jdbc:mysql://localhost:3306/campus_market?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
     username: root
-    password: YOUR_MYSQL_PASSWORD   # TODO: 改成你自己的 MySQL root 密码
+    password: YOUR_MYSQL_PASSWORD
     driver-class-name: com.mysql.cj.jdbc.Driver
 
 mybatis-plus:

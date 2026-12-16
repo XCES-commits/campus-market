@@ -18,7 +18,11 @@
 mysql -u root -p < sql/schema.sql
 ```
 
-2. 修改 `src/main/resources/application.yml` 里的数据库密码
+2. 复制配置模板并填入数据库密码：
+
+```bash
+cp src/main/resources/application.yml.example src/main/resources/application.yml
+```
 
 3. 启动：
 
